@@ -1,0 +1,45 @@
+/*
+「会場変更のお知らせ」の色・大きさ・余白を編集する場所: src/styles/pages/venue-announcement.css
+お知らせの文章は、掲載するページのsrc/pages/内のHTMLで編集します。このCSSと同名のHTMLはありません。
+読み方: .名前 { ... } は、HTMLに class="名前" と書かれた部分の見た目の指定です。
+font-sizeは文字の大きさ、colorは文字色、backgroundは背景、paddingは内側の余白です。
+pxは画面上の長さの単位です。@mediaで囲まれた部分は、指定した画面幅などの条件で使われます。
+同じ項目が複数あると後の指定が優先される場合があるため、並び順は保ってください。
+npm run devを起動して保存し、確認用URLをブラウザで再読み込みします。
+*/
+.venue-announcement {
+  box-sizing: border-box;
+  width: 90%;
+  max-width: 960px;
+  margin: 24px auto 32px;
+  padding: 20px 24px;
+  border: 1px solid #b5cdbf;
+  background: #edf4ef;
+  color: #355f50;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.venue-announcement h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  line-height: 1.6;
+}
+.venue-announcement p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.8;
+}
+.venue-announcement strong {
+  font-weight: 800;
+}
+@media (max-width: 599px) {
+  .venue-announcement {
+    padding: 16px;
+  }
+  .venue-announcement h2 {
+    font-size: 18px;
+  }
+  .venue-announcement p {
+    font-size: 16px;
+  }
+}

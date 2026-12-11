@@ -1,0 +1,64 @@
+/*
+ブラウザごとの違いを揃える基本設定と、読み込み前の表示をまとめています。
+編集する場所: src/styles/shared/base.css。トップを含む複数のページに反映されます。
+1ページだけ変える場合はsrc/styles/pages/内のCSSを使ってください。
+npm run devを起動して保存し、確認用URLを再読み込みします。複数ページで見た目を確認してください。
+*/
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+#root,
+#__next {
+  isolation: isolate;
+}
+
+.pace {
+  display: none !important;
+}
+
+#global-container {
+  opacity: 0;
+}

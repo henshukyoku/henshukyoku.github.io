@@ -1,0 +1,334 @@
+/*
+複数のページで使う横並び・ボタン・文字や画像が現れる動きをまとめています。
+編集する場所: src/styles/shared/utilities.css。トップを含む複数のページに反映されます。
+1ページだけ変える場合はsrc/styles/pages/内のCSSを使ってください。
+npm run devを起動して保存し、確認用URLを再読み込みします。複数ページで見た目を確認してください。
+*/
+.flex,
+.footer__ul,
+.footer__nav,
+.highlight__container,
+.programs__inner,
+.pamphlet__inner,
+.header__nav {
+  display: flex;
+  flex-direction: column;
+}
+
+@media screen and (min-width: 600px) {
+  .flex,
+  .footer__ul,
+  .footer__nav,
+  .highlight__container,
+  .programs__inner,
+  .pamphlet__inner,
+  .header__nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+.purple {
+  color: #4d7c5c;
+}
+
+.font-sm,
+.sub-title {
+  font-size: 14px;
+}
+
+@media screen and (min-width: 960px) {
+  .font-sm,
+  .sub-title {
+    font-size: 16px;
+  }
+}
+
+.font-md,
+.highlight__title {
+  font-size: 17px;
+  color: #522e1d;
+}
+
+@media screen and (min-width: 960px) {
+  .font-md,
+  .highlight__title {
+    font-size: 19px;
+  }
+}
+
+.font-lr,
+.programs__title {
+  font-size: 17px;
+  color: #522e1d;
+}
+
+@media screen and (min-width: 960px) {
+  .font-lr,
+  .programs__title {
+    font-size: 23px;
+  }
+}
+
+.font-lg,
+.main-title {
+  font-size: 25px;
+}
+
+@media screen and (min-width: 960px) {
+  .font-lg,
+  .main-title {
+    font-size: 36px;
+  }
+}
+
+.main-title {
+  font-weight: 600;
+  margin-bottom: 0;
+  display: block;
+  color: #522e1d;
+}
+
+.sub-title {
+  color: #535353;
+}
+
+.programs .main-title {
+  margin-top: 40px;
+}
+
+/* 登場演出。main.jsが親のinviewを切り替え、子のitemを動かす。 */
+.appear.up .item {
+  transform: translateY(6px);
+}
+
+.appear.down .item {
+  transform: translateY(-6px);
+}
+
+.appear.left .item {
+  transform: translateX(40px);
+}
+
+.appear.right .item {
+  transform: translateX(-40px);
+}
+
+.appear .item {
+  transition: all 0.8s;
+  opacity: 0;
+}
+
+.appear.inview .item {
+  opacity: 1;
+  transform: none;
+}
+
+.appear.inview .item:nth-child(1) {
+  transition-delay: 0.1s;
+}
+
+.appear.inview .item:nth-child(2) {
+  transition-delay: 0.2s;
+}
+
+.appear.inview .item:nth-child(3) {
+  transition-delay: 0.3s;
+}
+
+.appear.inview .item:nth-child(4) {
+  transition-delay: 0.4s;
+}
+
+.appear.inview .item:nth-child(5) {
+  transition-delay: 0.5s;
+}
+
+.appear.inview .item:nth-child(6) {
+  transition-delay: 0.6s;
+}
+
+.appear.inview .item:nth-child(7) {
+  transition-delay: 0.7s;
+}
+
+.appear.inview .item:nth-child(8) {
+  transition-delay: 0.8s;
+}
+
+.appear.inview .item:nth-child(9) {
+  transition-delay: 0.9s;
+}
+
+.appear.inview .item:nth-child(10) {
+  transition-delay: 1s;
+}
+
+/* 共通ボタン。ページ側のCSSで上書きされるため、この定義順を維持する。 */
+.btn {
+  position: relative;
+  display: inline-block;
+  background-color: white;
+  border: 1px solid #522e1d;
+  font-weight: 600;
+  padding: 10px 40px;
+  margin: 10px auto;
+  cursor: pointer;
+  transition: all 0.3s;
+  color: #522e1d;
+  text-decoration: none !important;
+}
+
+.btn.float:hover {
+  background-color: #522e1d;
+  color: white;
+  box-shadow: 5px 5px 10px 0 rgba(0, 0, 0, 0.5);
+}
+
+.btn.filled {
+  background-color: #522e1d;
+  color: white;
+  box-shadow: 5px 5px 10px 0 rgba(0, 0, 0, 0.5);
+}
+
+.btn.filled:hover {
+  background-color: white;
+  color: #522e1d;
+  box-shadow: none;
+}
+
+.btn.letter-spacing:hover {
+  background-color: #522e1d;
+  letter-spacing: 3px;
+  color: white;
+}
+
+.btn.shadow {
+  box-shadow: none;
+}
+
+.btn.shadow:hover {
+  transform: translate(-2.5px, -2.5px);
+  box-shadow: 5px 5px 0 0 #522e1d;
+}
+
+.btn.solid {
+  box-shadow: 2px 2px 0 0 #522e1d;
+  border-radius: 7px;
+}
+
+.btn.solid:hover {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.btn.slide-bg {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.btn.slide-bg::before {
+  content: '';
+  display: inline-block;
+  width: 100%;
+  height: 100%;
+  background-color: #522e1d;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateX(-100%);
+  transition: transform 0.3s;
+  z-index: -1;
+}
+
+.btn.slide-bg:hover {
+  color: white;
+}
+
+.btn.slide-bg:hover::before {
+  transform: none;
+}
+
+.btn.cover-3d {
+  position: relative;
+  z-index: 1;
+  transform-style: preserve-3d;
+  perspective: 300px;
+}
+
+.btn.cover-3d span {
+  display: inline-block;
+  transform: translateZ(20px);
+}
+
+.btn.cover-3d::before {
+  content: '';
+  display: inline-block;
+  width: 100%;
+  height: 100%;
+  background-color: #522e1d;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: rotateX(90deg);
+  transition: all 0.3s;
+  transform-origin: top center;
+  opacity: 0;
+}
+
+.btn.cover-3d:hover {
+  color: white;
+}
+
+.btn.cover-3d:hover::before {
+  transform: none;
+  opacity: 1;
+}
+
+.btn-cubic {
+  position: relative;
+  display: inline-block;
+  transform-style: preserve-3d;
+  perspective: 300px;
+  width: 150px;
+  height: 50px;
+  margin: 0 auto;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-cubic span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 1px solid #522e1d;
+  box-sizing: border-box;
+  line-height: 48px;
+  text-align: center;
+  transition: all 0.3s;
+  transform-origin: center center -25px;
+  color: #522e1d;
+}
+
+.btn-cubic .hovering {
+  background-color: #522e1d;
+  color: white;
+  transform: rotateX(90deg);
+}
+
+.btn-cubic .default {
+  background-color: white;
+  color: #522e1d;
+  transform: rotateX(0);
+}
+
+.btn-cubic:hover .hovering {
+  transform: rotateX(0);
+}
+
+.btn-cubic:hover .default {
+  transform: rotateX(-90deg);
+}

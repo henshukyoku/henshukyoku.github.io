@@ -1,0 +1,96 @@
+/*
+画面下部の関連サイト・SNSリンクの見た目をまとめています。
+編集する場所: src/styles/shared/footer.css。トップを含む複数のページに反映されます。
+1ページだけ変える場合はsrc/styles/pages/内のCSSを使ってください。
+npm run devを起動して保存し、確認用URLを再読み込みします。複数ページで見た目を確認してください。
+*/
+.footer {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  max-width: 1070px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 60px 0;
+  background: white;
+}
+
+.footer .logo,
+.footer__nav {
+  width: 90%;
+  margin: 0 auto;
+  max-width: 1070px;
+}
+
+.footer__nav {
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+}
+
+.footer__bottom {
+  width: 90%;
+  margin: 20px auto 0;
+  max-width: 1070px;
+}
+
+.footer__social {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.footer__social-link {
+  color: #535353;
+  text-decoration: none !important;
+  position: relative;
+  padding-left: 1.4em;
+  letter-spacing: 1px;
+}
+
+.footer__social-link:hover {
+  text-decoration: underline !important;
+}
+
+.footer__social-link.icon::before {
+  left: 0;
+}
+
+.footer__ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer__li {
+  margin: 10px;
+}
+
+.footer__copyright {
+  color: #522e1d;
+}
+
+@media screen and (min-width: 600px) {
+  .footer__li {
+    margin-left: 0;
+    margin-right: 30px;
+  }
+}
+
+.footer__li > a {
+  color: #522e1d;
+  text-decoration: none;
+}
+
+.footer > .logo {
+  font-size: 20px;
+  justify-content: center;
+}
+
+@media screen and (min-width: 600px) {
+  .footer > .logo {
+    justify-content: flex-start;
+  }
+}

@@ -1,0 +1,16 @@
+<!--
+メニューボタンを押したときに出る、ページの一覧です。
+項目の名前は<span>の中、移動先はhref="..."を書き換えます。
+ifとendifの間は、今いるページに印を付ける仕組みです。そのまま残します。
+変更が反映されるページ: トップ、とこ祭について、アクセス、準備中、お問い合わせ、新しいページ用のひな形、企画一覧、協賛、教室内企画、パンフレットの訂正、新歓、ステージ企画、他大学の情報、屋台企画、吉川愛さんの企画、受験生向け企画。
+npm run devを起動している間は、保存後にブラウザを再読み込みすると確認できます。
+-->
+<ul class="mobile-menu__main">
+          <li class="mobile-menu__item"><a class="mobile-menu__link" href="index.html"{% if currentPage == "index.html" %} aria-current="page"{% endif %}><span class="main-title">トップ</span></a></li>
+          <li class="mobile-menu__item"><a class="mobile-menu__link" href="about.html"{% if currentPage == "about.html" %} aria-current="page"{% endif %}><span class="main-title">とこ祭について</span></a></li>
+          <li class="mobile-menu__item"><a class="mobile-menu__link" href="kikaku.html"{% if currentPage == "kikaku.html" %} aria-current="page"{% endif %}><span class="main-title">企画一覧</span></a></li>
+          <li class="mobile-menu__item"><a class="mobile-menu__link" href="access.html"{% if currentPage == "access.html" %} aria-current="page"{% endif %}><span class="main-title">アクセス</span></a></li>
+          <li class="mobile-menu__item"><a class="mobile-menu__link" href="contact.html"{% if currentPage == "contact.html" %} aria-current="page"{% endif %}><span class="main-title">お問い合わせ</span></a></li>
+          <li class="mobile-menu__item"><a class="mobile-menu__link" href="kyosan.html"{% if currentPage == "kyosan.html" %} aria-current="page"{% endif %}><span class="main-title">協賛</span></a></li>
+          <li class="mobile-menu__item"><a class="mobile-menu__link" href="tadai.html"{% if currentPage == "tadai.html" %} aria-current="page"{% endif %}><span class="main-title">他大学の情報</span></a></li>
+        </ul>

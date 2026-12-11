@@ -1,0 +1,13 @@
+<!--
+文字や画像を動かすための道具を、必要な順番で読み込む一覧です。
+文章・画像を差し替える作業では編集不要です。
+上の道具を下のコードで使うので、並び順とdeferは変えないでください。
+deferは「HTMLを読み終えてから、ここに書いた順に動かす」という指定です。
+変更が反映されるページ: トップ、とこ祭について、アクセス、準備中、お問い合わせ、新しいページ用のひな形、企画一覧、協賛、パンフレットの訂正、新歓、ステージ企画、他大学の情報、吉川愛さんの企画、受験生向け企画。
+npm run devを起動している間は、保存後にブラウザを再読み込みすると確認できます。
+-->
+<script src="scripts/vendors/gsap.min.js" defer></script>
+    <script src="scripts/libs/scroll.js" defer></script>
+    <script src="scripts/components/mobile-menu.js" defer></script>
+    <script src="scripts/libs/text-animation.js" defer></script>
+    <script src="scripts/main.js" defer></script>

@@ -1,0 +1,16 @@
+[
+  {
+    "name": "GSAP",
+    "version": "3.10.4",
+    "source": "node_modules/gsap/dist/gsap.min.js",
+    "output": "scripts/vendors/gsap.min.js",
+    "sha256": "1b765b0cbd95391f6db0b565988eeb70ea68aa77bb9f8f7c8a880d96474c2aa8"
+  },
+  {
+    "name": "Pace",
+    "version": "1.2.4",
+    "source": "node_modules/pace-js/pace.min.js",
+    "output": "scripts/vendors/pace.js",
+    "sha256": "82a77b6138e0fc1b5fa964b0b093af9dd97407173c8052262c4917413f3eaa3d"
+  }
+]

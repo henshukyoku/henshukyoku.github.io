@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <!--
+    【「準備中」を直すときに読む説明】
+    ・文章、画像、リンク先を直すファイル: src/pages/coming.html
+      変更したい文章を検索して書き換えます。例: <h1>準備中</h1> なら文字の部分が見出しです。
+      <img>のsrcは画像の場所、altは画像の説明、<a>のhrefはクリックしたときの移動先です。
+    ・色、文字の大きさ、余白を直すファイル: src/styles/pages/coming.css
+    ・クリックしたときの動きを直すファイル: src/scripts/main.js（複数のページで使う動き）
+    ・全ページのメニュー項目を直すファイル: src/partials/navigation.html
+
+    【編集して画面を確認する手順】
+    1. VS Codeでサイトのフォルダ全体を開きます。初回の準備はREADME.mdにあります。
+    2. 「ターミナル」→「新しいターミナル」で npm run dev と入力してEnterを押します。
+    3. 表示された http://127.0.0.1:4173/coming.html をブラウザで開きます。
+    4. この編集元を保存し、ターミナルに「反映しました」と出たらブラウザを再読み込みします。
+    終了するときはターミナルでCtrl+Cを押します。公開前の確認は npm run verify です。
+    dist/は公開用の完成品を入れる場所で、組み立てるたびに作り直されます。直接編集しません。
+    src/pages/内のファイルをダブルクリックしても、共通部品を組み合わせる前なので正しく確認できません。
+    -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>早稲田大学 所沢キャンパス祭</title>
+    <link rel="icon" type="image/png" href="images/common/tomei.png">
+    <link rel="apple-touch-icon" href="images/common/tomei.png">
+
+    
+    
+    <script src="scripts/vendors/pace.js"></script>
+    <!-- Google Fonts: Klee One を全体で使う -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Klee+One&display=swap" rel="stylesheet">
+    
+
+    
+    <link rel="stylesheet" href="styles/pages/coming.css" />
+    <link rel="stylesheet" href="styles/common.css" />
+    
+    <!-- 文字や画像を動かすための道具の読み込みは src/partials/animation-scripts.html にあります。下のincludeの指示は、組み立て時にその内容を入れる印です。 -->
+    {% include "partials/animation-scripts.html" %}
+
+  </head>
+  <body>
+    <div id="global-container">
+      <div id="container">
+        <div class="mobile-menu__cover"></div>
+        <div class="nav-trigger"></div>
+        
+        <header class="header">
+          <div class="header__inner appear up">
+            <div class="logo item">
+              <span class="logo__stay">所沢キャンパス祭</span>
+              <span class="logo__world">2026</span>
+            </div>
+            <button class="mobile-menu__btn">
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
+        </header>
+        
+        <div id="content">
+          <div id="main-content">
+            <main class="coming-soon-main">
+              <!-- ここに書く！！ -->
+               <!-- <div style="height: 150px;"></div> -->
+               <h1 style="text-align: center !important; width: 100%; display: block;">ただいま準備中です</h1>
+               <img src="images/coming/tokonun_syazai.png" alt="">
+              
+
+              <!-- ここに書く！！ -->
+            </main>
+          </div>
+        </div>
+        
+        <div class="footer appear up">
+          <div class="logo item">
+            <span class="logo__stay">所沢キャンパス祭</span>
+            <span class="logo__world">2026</span>
+          </div>
+          <nav class="footer__nav">
+            <ul class="footer__ul">
+              <li class="footer__li item"><a href="https://wasedasai.net/">早稲田祭</a></li>
+              <li class="footer__li item"><a href="https://www.rikoten.com/">理工展</a></li>
+            </ul>
+            <div class="footer__copyright item">&copy; 所沢キャンパス祭実行委員会</div>
+          </nav>
+          <div class="footer__bottom">
+            <div class="footer__social">
+              <a href="https://x.com/tokosai_waseda" class="footer__social-link icon twitter">X</a>
+              <a href="https://www.instagram.com/waseda.tokosai/" class="footer__social-link icon fb">Instagram</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <nav class="mobile-menu">
+        <!-- メニュー項目は src/partials/navigation.html にあります。下のincludeの指示は、組み立て時にその内容を入れる印です。 -->
+    {% include "partials/navigation.html" %}
+      </nav>
+    </div>
+  </body>
+</html>

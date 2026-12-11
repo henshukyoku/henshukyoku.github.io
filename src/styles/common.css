@@ -1,0 +1,285 @@
+/*
+トップ以外のページで共通に使う、色・大きさ・余白の指定です。
+特定の1ページだけを変えたいときは、まずsrc/styles/pages/内の、そのページのCSSを編集します。
+ここを変えると複数のページに影響するので、変更後は他のページも確認してください。
+先頭の@importは、共通のCSSを読み込む標準の書き方です。通常の見た目の指定より前に置きます。
+保存後に npm run build → npm run check を実行すると、画面表示用のdist/styles/common.cssに反映されます。
+*/
+
+/* 共通の見た目を先に読み込み、このページの指定を後に書きます。 */
+@import './shared/base.css';
+@import './shared/loading.css';
+@import './shared/utilities.css';
+@import './shared/menu.css';
+@import './shared/header.css';
+@import './shared/footer.css';
+
+.pace-done #global-container {
+  transition: opacity 0.8s 0.2s;
+  opacity: 1;
+}
+
+#loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition:
+    opacity 0.8s ease-out,
+    visibility 0.8s ease-out;
+}
+
+body.pace-done #loading-screen {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.8s ease-out 0.2s,
+    visibility 0.8s ease-out 0.2s;
+}
+
+img {
+  max-width: 100%;
+  vertical-align: bottom;
+}
+
+.wind-decoration-area {
+  position: relative;
+  width: 100%;
+  height: 90px;
+  overflow: visible;
+  margin: 30px 0;
+  opacity: 0.85;
+}
+
+.wind-wave {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-repeat: repeat-x;
+  background-position: left center;
+  background-color: transparent;
+  mix-blend-mode: normal;
+  animation-iteration-count: infinite;
+}
+
+.wind-wave.purple {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201000%20100'%3E%3Cpath%20d='M0%2050%20Q250%2010%20500%2050%20T1000%2050'%20fill='none'%20stroke='%23DCD3E6'%20stroke-width='12'%2F%3E%3C%2Fsvg%3E");
+  background-size: 1000px 100%;
+  animation: wind-move-1000 15s linear infinite;
+  z-index: 1;
+}
+
+.wind-wave.pink {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201000%20100'%3E%3Cpath%20d='M0%2050%20Q250%2090%20500%2050%20T1000%2050'%20fill='none'%20stroke='%23F4D3E0'%20stroke-width='8'%2F%3E%3C%2Fsvg%3E");
+  background-size: 1200px 100%;
+  animation: wind-move-1200 12s linear infinite;
+  z-index: 2;
+  top: -10px;
+}
+
+.wind-wave.cyan {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201000%20100'%3E%3Cpath%20d='M0%2050%20Q250%20-10%20500%2050%20T1000%2050'%20fill='none'%20stroke='%23CDE5DE'%20stroke-width='15'%2F%3E%3C%2Fsvg%3E");
+  background-size: 800px 100%;
+  animation: wind-move-800 18s linear infinite;
+  z-index: 3;
+  top: 15px;
+}
+
+.wind-wave.orange {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201000%20100'%3E%3Cpath%20d='M0%2050%20Q250%20110%20500%2050%20T1000%2050'%20fill='none'%20stroke='%23F4DDC4'%20stroke-width='10'%2F%3E%3C%2Fsvg%3E");
+  background-size: 1500px 100%;
+  animation: wind-move-1500 20s linear infinite;
+  z-index: 4;
+}
+
+@keyframes wind-move-1000 {
+  0% {
+    background-position: 0 center;
+  }
+  100% {
+    background-position: -1000px center;
+  }
+}
+
+@keyframes wind-move-1200 {
+  0% {
+    background-position: 0 center;
+  }
+  100% {
+    background-position: -1200px center;
+  }
+}
+
+@keyframes wind-move-800 {
+  0% {
+    background-position: 0 center;
+  }
+  100% {
+    background-position: -800px center;
+  }
+}
+
+@keyframes wind-move-1500 {
+  0% {
+    background-position: 0 center;
+  }
+  100% {
+    background-position: -1500px center;
+  }
+}
+
+.wind-decoration-area.reverse-wind {
+  transform: scaleX(-1);
+}
+
+.mb-sm,
+.highlight__title,
+.programs__title,
+.pamphlet__img,
+.sub-title {
+  margin-bottom: 16px !important;
+}
+
+.mb-lg,
+.highlight__btn,
+.programs,
+.pamphlet {
+  margin-bottom: 80px !important;
+}
+
+@media screen and (min-width: 960px) {
+  .mb-lg,
+  .highlight__btn,
+  .programs,
+  .pamphlet {
+    margin-bottom: 150px !important;
+  }
+}
+
+.pb-sm,
+.pamphlet__texts {
+  padding-bottom: 16px !important;
+}
+
+.pb-lg,
+.hero {
+  padding-bottom: 80px !important;
+}
+
+@media screen and (min-width: 960px) {
+  .pb-lg,
+  .hero {
+    padding-bottom: 150px !important;
+  }
+}
+
+.content-width,
+.highlight__container,
+.highlight__header,
+.programs,
+.pamphlet,
+.header__inner {
+  width: 90%;
+  margin: 0 auto;
+  max-width: 1070px;
+}
+
+main {
+  position: relative;
+  z-index: -1;
+}
+
+.logo {
+  font-size: 20px;
+  display: flex;
+  color: #522e1d;
+}
+
+.logo__img {
+  width: 0.7em;
+}
+
+.logo__world {
+  color: #4d7c6b;
+}
+
+.side {
+  display: none;
+  position: fixed;
+  top: 70%;
+  transform: translateY(-50%);
+  transition: all 0.3s ease;
+}
+
+@media screen and (min-width: 1280px) {
+  .side {
+    display: block;
+  }
+}
+
+.side .tween-animate-title {
+  color: #522e1d;
+  text-decoration: none !important;
+  margin: 0 40px;
+  vertical-align: middle;
+  letter-spacing: 2px;
+}
+
+.side.left {
+  left: -50px;
+}
+
+.side.left.inview {
+  left: 50px;
+}
+
+.side.left .side__inner {
+  transform-origin: top left;
+  transform: rotate(-90deg);
+}
+
+.side.right {
+  right: -50px;
+}
+
+.side.right.inview {
+  right: 50px;
+}
+
+.side.right .side__inner {
+  transform-origin: top right;
+  transform: rotate(90deg);
+}
+
+.icon {
+  position: relative;
+}
+
+.icon::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -20px;
+  width: 1em;
+  height: 1em;
+  transform: translateY(-50%);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.icon.twitter::before {
+  background-image: url(../images/common/twitter.svg);
+}
+
+.icon.fb::before {
+  background-image: url(../images/common/instagram.svg);
+}

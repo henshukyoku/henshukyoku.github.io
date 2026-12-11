@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <!--
+    【「他大学の情報」を直すときに読む説明】
+    ・文章、画像、リンク先を直すファイル: src/pages/tadai.html
+      変更したい文章を検索して書き換えます。例: <h1>他大学の情報</h1> なら文字の部分が見出しです。
+      <img>のsrcは画像の場所、altは画像の説明、<a>のhrefはクリックしたときの移動先です。
+    ・色、文字の大きさ、余白を直すファイル: src/styles/pages/tadai.css
+    ・クリックしたときの動きを直すファイル: src/scripts/main.js（複数のページで使う動き）
+    ・全ページのメニュー項目を直すファイル: src/partials/navigation.html
+
+    【編集して画面を確認する手順】
+    1. VS Codeでサイトのフォルダ全体を開きます。初回の準備はREADME.mdにあります。
+    2. 「ターミナル」→「新しいターミナル」で npm run dev と入力してEnterを押します。
+    3. 表示された http://127.0.0.1:4173/tadai.html をブラウザで開きます。
+    4. この編集元を保存し、ターミナルに「反映しました」と出たらブラウザを再読み込みします。
+    終了するときはターミナルでCtrl+Cを押します。公開前の確認は npm run verify です。
+    dist/は公開用の完成品を入れる場所で、組み立てるたびに作り直されます。直接編集しません。
+    src/pages/内のファイルをダブルクリックしても、共通部品を組み合わせる前なので正しく確認できません。
+    -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>早稲田大学 所沢キャンパス祭</title>
+    <link rel="icon" type="image/png" href="images/common/tomei.png" />
+    <link rel="apple-touch-icon" href="images/common/tomei.png" />
+
+    <script src="scripts/vendors/pace.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Klee+One&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="styles/common.css" />
+    <link rel="stylesheet" href="styles/pages/tadai.css" />
+
+    <!-- 文字や画像を動かすための道具の読み込みは src/partials/animation-scripts.html にあります。下のincludeの指示は、組み立て時にその内容を入れる印です。 -->
+    {% include "partials/animation-scripts.html" %}
+  </head>
+  <body>
+    <div id="global-container">
+      <div id="container">
+        <div class="mobile-menu__cover"></div>
+        <div class="nav-trigger"></div>
+
+        <!-- 画面上部の名前やメニューボタンは src/partials/header.html にあります。下のincludeの指示は、組み立て時にその内容を入れる印です。 -->
+    {% include "partials/header.html" %}
+
+        <div id="content">
+          <div id="main-content">
+            <main class="tadai-main">
+              <section class="tadai-hero content-inner">
+                <h2 class="tadai-title main-title tween-animate-title">他大学の学園祭情報</h2>
+              </section>
+
+              <section class="tadai-list content-inner" aria-label="他大学の学園祭一覧">
+                <article class="festival-window appear up">
+                  <div class="festival-window__image">
+                    <a href="https://www.rikoten.com/" target="_blank" rel="noopener noreferrer" aria-label="理工展のHPを開く">
+                      <img src="images/tadai/rikoten.jpg" alt="理工展" />
+                    </a>
+                  </div>
+                  <div class="festival-window__body">
+                    <p class="festival-window__number">01</p>
+                    <h2>理工展</h2>
+                    <p class="festival-window__campus">早稲田大学 西早稲田キャンパス</p>
+                    <div class="festival-window__links">
+                      <a href="https://www.rikoten.com/" target="_blank" rel="noopener noreferrer">HP</a>
+                      <a href="https://www.instagram.com/waseda_rikoten/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                      <a href="https://x.com/rikoten_waseda" target="_blank" rel="noopener noreferrer">X</a>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="festival-window appear up">
+                  <div class="festival-window__image">
+                    <a href="https://ivyfesta.com/" target="_blank" rel="noopener noreferrer" aria-label="IVY FestaのHPを開く">
+                      <img src="images/tadai/ivyfesta.jpeg" alt="IVY Festa" />
+                    </a>
+                  </div>
+                  <div class="festival-window__body">
+                    <p class="festival-window__number">02</p>
+                    <h2>IVY Festa</h2>
+                    <p class="festival-window__campus">立教大学 新座キャンパス</p>
+                    <div class="festival-window__links">
+                      <a href="https://ivyfesta.com/" target="_blank" rel="noopener noreferrer">HP</a>
+                      <a href="https://www.instagram.com/ivy_festa/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                      <a href="https://x.com/ivy_festa" target="_blank" rel="noopener noreferrer">X</a>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="festival-window appear up">
+                  <div class="festival-window__image">
+                    <a href="https://www.hosei-tamafes.com/" target="_blank" rel="noopener noreferrer" aria-label="多摩祭のHPを開く">
+                      <img src="images/tadai/tamasai.jpg" alt="多摩祭" />
+                    </a>
+                  </div>
+                  <div class="festival-window__body">
+                    <p class="festival-window__number">03</p>
+                    <h2>多摩祭</h2>
+                    <p class="festival-window__campus">法政大学 多摩キャンパス</p>
+                    <div class="festival-window__links">
+                      <a href="https://www.hosei-tamafes.com/" target="_blank" rel="noopener noreferrer">HP</a>
+                      <a href="https://www.instagram.com/tamajitsu2026/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                      <a href="https://x.com/tamafes" target="_blank" rel="noopener noreferrer">X</a>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="festival-window appear up">
+                  <div class="festival-window__image">
+                    <a href="https://www.hakumon-myougadani.com/" target="_blank" rel="noopener noreferrer" aria-label="白門祭 茗荷谷のHPを開く">
+                      <img src="images/tadai/hakumon.png" alt="白門祭 茗荷谷" />
+                    </a>
+                  </div>
+                  <div class="festival-window__body">
+                    <p class="festival-window__number">04</p>
+                    <h2>白門祭（茗荷谷）</h2>
+                    <p class="festival-window__campus">中央大学 茗荷谷キャンパス</p>
+                    <div class="festival-window__links">
+                      <a href="https://www.hakumon-myougadani.com/" target="_blank" rel="noopener noreferrer">HP</a>
+                      <a href="https://www.instagram.com/chuo_hakumonfes_myougadani/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                      <a href="https://x.com/my_hakumonfes" target="_blank" rel="noopener noreferrer">X</a>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="festival-window appear up">
+                  <div class="festival-window__image">
+                    <a href="https://itlfest.com/" target="_blank" rel="noopener noreferrer" aria-label="iTLFest.のHPを開く">
+                      <img src="images/tadai/iTLFest..jpg" alt="iTLFest." />
+                    </a>
+                  </div>
+                  <div class="festival-window__body">
+                    <p class="festival-window__number">05</p>
+                    <h2>iTLFest.</h2>
+                    <p class="festival-window__campus">中央大学 市ヶ谷田町キャンパス</p>
+                    <div class="festival-window__links">
+                      <a href="https://itlfest.com/" target="_blank" rel="noopener noreferrer">HP</a>
+                      <a href="https://www.instagram.com/festival_itl/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                      <a href="https://x.com/Festival_iTL" target="_blank" rel="noopener noreferrer">X</a>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="festival-window appear up">
+                  <div class="festival-window__image">
+                    <a href="https://rikohaku.net/" target="_blank" rel="noopener noreferrer" aria-label="理工白門祭のHPを開く">
+                      <img src="images/tadai/rikohakumon.png" alt="理工白門祭" />
+                    </a>
+                  </div>
+                  <div class="festival-window__body">
+                    <p class="festival-window__number">06</p>
+                    <h2>理工白門祭</h2>
+                    <p class="festival-window__campus">中央大学 後楽園キャンパス</p>
+                    <div class="festival-window__links">
+                      <a href="https://rikohaku.net/" target="_blank" rel="noopener noreferrer">HP</a>
+                      <a href="https://www.instagram.com/rikohaku_chuo/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                      <a href="https://x.com/hakumonkey" target="_blank" rel="noopener noreferrer">X</a>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="festival-window appear up">
+                  <div class="festival-window__image">
+                    <a href="https://www.icualumni.com/event/21475" target="_blank" rel="noopener noreferrer" aria-label="ICU祭のHPを開く">
+                      <img src="images/tadai/icu.png" alt="ICU祭" />
+                    </a>
+                  </div>
+                  <div class="festival-window__body">
+                    <p class="festival-window__number">07</p>
+                    <h2>ICU祭</h2>
+                    <p class="festival-window__campus">国際基督教大学 三鷹キャンパス</p>
+                    <div class="festival-window__links">
+                      <a href="https://www.icualumni.com/event/21475" target="_blank" rel="noopener noreferrer">HP</a>
+                      <a href="https://www.instagram.com/icu_fes/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                      <a href="https://x.com/ICU_festival" target="_blank" rel="noopener noreferrer">X</a>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="festival-window appear up">
+                  <div class="festival-window__image">
+                    <a href="https://katsufes.com/2025/" target="_blank" rel="noopener noreferrer" aria-label="東京理科大学 葛飾地区理大祭のHPを開く">
+                      <img src="images/tadai/rika_katsushika.jpg" alt="東京理科大学 葛飾地区理大祭" />
+                    </a>
+                  </div>
+                  <div class="festival-window__body">
+                    <p class="festival-window__number">08</p>
+                    <h2>東京理科大学 葛飾地区理大祭</h2>
+                    <p class="festival-window__campus">東京理科大学 葛飾キャンパス</p>
+                    <div class="festival-window__links">
+                      <a href="https://katsufes.com/2025/" target="_blank" rel="noopener noreferrer">HP</a>
+                      <a href="https://www.instagram.com/katsu_ridaisai/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                      <a href="https://x.com/katsu_ridaisai" target="_blank" rel="noopener noreferrer">X</a>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="festival-window appear up">
+                  <div class="festival-window__image">
+                    <a href="https://www.instagram.com/gakusai_collab/" target="_blank" rel="noopener noreferrer" aria-label="学園祭コラボのInstagramを開く">
+                      <img src="images/tadai/gakuensai_colab.jpeg" alt="学園祭コラボ" />
+                    </a>
+                  </div>
+                  <div class="festival-window__body">
+                    <p class="festival-window__number">09</p>
+                    <h2>学園祭コラボ</h2>
+                    <p class="festival-window__campus">学園祭コラボレーション企画</p>
+                    <div class="festival-window__links">
+                      <a href="https://www.instagram.com/gakusai_collab/" target="_blank" rel="noopener noreferrer" aria-label="学園祭コラボのInstagram">Instagram</a>
+                      <a href="https://x.com/gakusai_collab" target="_blank" rel="noopener noreferrer" aria-label="学園祭コラボのX">X</a>
+                    </div>
+                  </div>
+                </article>
+              </section>
+            </main>
+          </div>
+        </div>
+
+        <!-- 画面下部の関連サイト・SNSリンクは src/partials/footer-animated.html にあります。下のincludeの指示は、組み立て時にその内容を入れる印です。 -->
+    {% include "partials/footer-animated.html" %}
+      </div>
+
+      <nav class="mobile-menu">
+        <!-- メニュー項目は src/partials/navigation.html にあります。下のincludeの指示は、組み立て時にその内容を入れる印です。 -->
+    {% include "partials/navigation.html" %}
+      </nav>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <!--
+    【「トップ」を直すときに読む説明】
+    ・文章、画像、リンク先を直すファイル: src/pages/index.html
+      変更したい文章を検索して書き換えます。例: <h1>トップ</h1> なら文字の部分が見出しです。
+      <img>のsrcは画像の場所、altは画像の説明、<a>のhrefはクリックしたときの移動先です。
+    ・色、文字の大きさ、余白を直すファイル: src/styles/pages/index.css
+    ・クリックしたときの動きを直すファイル: src/scripts/main.js（複数のページで使う動き）
+    ・全ページのメニュー項目を直すファイル: src/partials/navigation.html
+
+    【編集して画面を確認する手順】
+    1. VS Codeでサイトのフォルダ全体を開きます。初回の準備はREADME.mdにあります。
+    2. 「ターミナル」→「新しいターミナル」で npm run dev と入力してEnterを押します。
+    3. 表示された http://127.0.0.1:4173/index.html をブラウザで開きます。
+    4. この編集元を保存し、ターミナルに「反映しました」と出たらブラウザを再読み込みします。
+    終了するときはターミナルでCtrl+Cを押します。公開前の確認は npm run verify です。
+    dist/は公開用の完成品を入れる場所で、組み立てるたびに作り直されます。直接編集しません。
+    src/pages/内のファイルをダブルクリックしても、共通部品を組み合わせる前なので正しく確認できません。
+    -->
+    <!-- ページ名や、スマホでの表示方法などの設定 -->
+    <meta charset="UTF-8" />
+    <!-- レスポンシブデザイン用の画面幅に合わせる設定 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- IE互換性モードの指定 -->
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <!-- ページタイトル -->
+    <title>早稲田大学 所沢キャンパス祭</title>
+
+    <link rel="icon" type="image/png" href="images/common/tomei.png">
+    <link rel="apple-touch-icon" href="images/common/tomei.png">
+    
+    <!-- 読み込み中の表示に使う道具 -->
+    <script src="scripts/pace-config.js"></script>
+    <script src="scripts/vendors/pace.js"></script>
+    
+    <!-- Google Fonts: Klee One を全体で使う -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Klee+One&display=swap" rel="stylesheet">
+    
+    <!-- 色や大きさを指定するファイルの読み込み。トップ用の編集先はsrc/styles/pages/index.cssです。企画カードにはkikaku.cssの指定も使っています。 -->
+    <link rel="stylesheet" href="styles/pages/kikaku.css" />
+    <link rel="stylesheet" href="styles/pages/index.css" />
+    
+    <!-- HTMLを読み終えてから、動きを担当するコードを順に動かす -->
+    <!-- 文字や画像を動かすための道具の読み込みは src/partials/animation-scripts.html にあります。下のincludeの指示は、組み立て時にその内容を入れる印です。 -->
+    {% include "partials/animation-scripts.html" %}
+
+  </head>
+    <body>
+      <div id="loading-screen">
+        <div class="wind-logo-container">
+          <div class="rotation-wrapper">
+            <img src="images/index/mura.svg" class="feather purple" alt="">
+          </div>
+          <div class="rotation-wrapper">
+            <img src="images/index/ak.svg" class="feather pink" alt="">
+          </div>
+          <div class="rotation-wrapper">
+            <img src="images/index/mizu.svg" class="feather cyan" alt="">
+          </div>
+          <div class="rotation-wrapper">
+            <img src="images/index/or.svg" class="feather orange" alt="">
+          </div>
+        </div>
+      </div>
+
+
+    <!-- ============================================ -->
+    <!-- ページ全体を包む枠 -->
+    <!-- ============================================ -->
+    <!-- ページ全体を包むコンテナ（ローディング時のフェードイン制御に使用） -->
+    <div id="global-container">
+      <!-- 本文側の大きな枠（モバイルメニュー開閉時のスライドに使用） -->
+      <div id="container">
+        <!-- モバイルメニュー用の背景カバー（クリックでメニューを閉じる） -->
+        <div class="mobile-menu__cover"></div>
+        <!-- 画面上部の背景を切り替える目印（スクロール位置検知用） -->
+        <div class="nav-trigger"></div>
+        
+        <!-- ============================================ -->
+        <!-- ヘッダー -->
+        <!-- ============================================ -->
+        <header class="header">
+          <div class="header__inner appear up">
+            <!-- ロゴ -->
+            <div class="logo item">
+              <!-- <img class="logo__img" src="logo.webp" /> -->
+              <span class="logo__stay">所沢キャンパス祭</span>
+              <span class="logo__world">2026</span>
+            </div>
+            <!-- モバイルメニューボタン（ハンバーガーメニュー） -->
+            <button class="mobile-menu__btn">
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
+        </header>
+        
+        <!-- ============================================ -->
+        <!-- メインコンテンツ -->
+        <!-- ============================================ -->
+          <!-- ページ上部の大きな画像（トップのメイン画像） -->
+          <div id="content">
+            <div class="hero hero--single">
+              <div class="hero__image">
+                <picture>
+                  <source media="(max-width: 599px)" srcset="images/index/sgtate.jpg">
+                  <img src="images/index/sgyoko.jpg" alt="所沢キャンパス祭2026" />
+                </picture>
+              </div>
+  
+              <div class="wind-decoration-area hero-wind-top reverse-wind">
+                <div class="wind-wave purple"></div>
+                <div class="wind-wave pink"></div>
+                <div class="wind-wave cyan"></div>
+                <div class="wind-wave orange"></div>
+              </div>
+  
+              <div class="wind-decoration-area hero-wind-bottom">
+                <div class="wind-wave purple"></div>
+                <div class="wind-wave pink"></div>
+                <div class="wind-wave cyan"></div>
+                <div class="wind-wave orange"></div>
+              </div>
+            </div>
+
+          <!-- メインコンテンツエリア -->
+          <div id="main-content">
+            <!-- 左サイドバー（SNSリンク） -->
+            <aside class="side left">
+              <div class="side__inner">
+                <a href="https://x.com/tokosai_waseda" class="twitter icon tween-animate-title">X</a>
+                <a href="https://www.instagram.com/waseda.tokosai/" class="fb icon tween-animate-title">Instagram</a>
+              </div>
+            </aside>
+            
+            <!-- メインコンテンツ -->
+            <main>
+
+
+              <section class="festival-visit" aria-labelledby="festival-visit-title">
+                <h2 id="festival-visit-title" class="main-title">本年度の所祭は終了しました。</h2>
+                <p>ご来場ありがとうございました。</p>
+              </section>
+
+
+
+              <!-- 吉川愛 注目情報 -->
+              <section class="news-feature">
+                <div class="news-feature__inner appear up">
+                  <div class="news-feature__vine-frame" aria-hidden="true">
+                    <svg viewBox="0 0 1000 760" preserveAspectRatio="xMidYMid meet" focusable="false">
+                      <path class="vine-stem vine-stem--main" d="M70 110 C138 42 258 58 368 66 C510 78 650 34 790 70 C906 100 936 212 918 330 C896 470 956 610 842 678 C720 750 570 678 448 702 C292 732 124 710 72 610 C20 512 88 396 66 274 C50 190 24 150 70 110Z" />
+                      <path class="vine-stem vine-stem--accent" d="M54 570 C160 502 194 424 250 340 C312 246 392 234 496 250 C604 266 646 168 748 136 C818 114 870 122 940 86" />
+                      <path class="vine-leaf leaf-a" d="M178 134 C146 82 96 96 93 151 C122 166 151 162 178 134Z" />
+                      <path class="vine-leaf leaf-b" d="M363 73 C405 36 454 58 441 110 C407 115 383 103 363 73Z" />
+                      <path class="vine-leaf leaf-c" d="M826 132 C862 88 911 105 902 159 C869 168 844 159 826 132Z" />
+                      <path class="vine-leaf leaf-d" d="M911 470 C956 493 952 547 900 556 C882 527 885 499 911 470Z" />
+                      <path class="vine-leaf leaf-e" d="M688 675 C729 713 709 760 657 746 C652 713 661 690 688 675Z" />
+                      <path class="vine-leaf leaf-f" d="M121 604 C84 649 35 631 45 577 C78 568 103 577 121 604Z" />
+                      <g class="vine-rose rose-a" transform="translate(156 110)">
+                        <ellipse cx="0" cy="-17" rx="25" ry="37" />
+                        <ellipse cx="21" cy="-2" rx="24" ry="34" transform="rotate(55)" />
+                        <ellipse cx="-21" cy="-2" rx="24" ry="34" transform="rotate(-55)" />
+                        <ellipse cx="0" cy="18" rx="27" ry="32" transform="rotate(90)" />
+                        <circle cx="0" cy="0" r="15" />
+                      </g>
+                      <g class="vine-rose rose-b" transform="translate(850 126)">
+                        <ellipse cx="0" cy="-17" rx="25" ry="37" />
+                        <ellipse cx="21" cy="-2" rx="24" ry="34" transform="rotate(55)" />
+                        <ellipse cx="-21" cy="-2" rx="24" ry="34" transform="rotate(-55)" />
+                        <ellipse cx="0" cy="18" rx="27" ry="32" transform="rotate(90)" />
+                        <circle cx="0" cy="0" r="15" />
+                      </g>
+                      <g class="vine-rose rose-c" transform="translate(900 642)">
+                        <ellipse cx="0" cy="-17" rx="25" ry="37" />
+                        <ellipse cx="21" cy="-2" rx="24" ry="34" transform="rotate(55)" />
+                        <ellipse cx="-21" cy="-2" rx="24" ry="34" transform="rotate(-55)" />
+                        <ellipse cx="0" cy="18" rx="27" ry="32" transform="rotate(90)" />
+                        <circle cx="0" cy="0" r="15" />
+                      </g>
+                      <g class="vine-rose rose-d" transform="translate(94 616)">
+                        <ellipse cx="0" cy="-17" rx="25" ry="37" />
+                        <ellipse cx="21" cy="-2" rx="24" ry="34" transform="rotate(55)" />
+                        <ellipse cx="-21" cy="-2" rx="24" ry="34" transform="rotate(-55)" />
+                        <ellipse cx="0" cy="18" rx="27" ry="32" transform="rotate(90)" />
+                        <circle cx="0" cy="0" r="15" />
+                      </g>
+                      <g class="vine-rose vine-rose--small rose-e" transform="translate(512 76)">
+                        <ellipse cx="0" cy="-13" rx="19" ry="28" />
+                        <ellipse cx="16" cy="-2" rx="18" ry="26" transform="rotate(55)" />
+                        <ellipse cx="-16" cy="-2" rx="18" ry="26" transform="rotate(-55)" />
+                        <ellipse cx="0" cy="13" rx="21" ry="24" transform="rotate(90)" />
+                        <circle cx="0" cy="0" r="11" />
+                      </g>
+                      <g class="vine-rose vine-rose--small rose-f" transform="translate(514 696)">
+                        <ellipse cx="0" cy="-13" rx="19" ry="28" />
+                        <ellipse cx="16" cy="-2" rx="18" ry="26" transform="rotate(55)" />
+                        <ellipse cx="-16" cy="-2" rx="18" ry="26" transform="rotate(-55)" />
+                        <ellipse cx="0" cy="13" rx="21" ry="24" transform="rotate(90)" />
+                        <circle cx="0" cy="0" r="11" />
+                      </g>
+                      <g class="vine-rose vine-rose--small rose-g" transform="translate(72 286)">
+                        <ellipse cx="0" cy="-13" rx="19" ry="28" />
+                        <ellipse cx="16" cy="-2" rx="18" ry="26" transform="rotate(55)" />
+                        <ellipse cx="-16" cy="-2" rx="18" ry="26" transform="rotate(-55)" />
+                        <ellipse cx="0" cy="13" rx="21" ry="24" transform="rotate(90)" />
+                        <circle cx="0" cy="0" r="11" />
+                      </g>
+                      <g class="vine-rose vine-rose--small rose-h" transform="translate(922 328)">
+                        <ellipse cx="0" cy="-13" rx="19" ry="28" />
+                        <ellipse cx="16" cy="-2" rx="18" ry="26" transform="rotate(55)" />
+                        <ellipse cx="-16" cy="-2" rx="18" ry="26" transform="rotate(-55)" />
+                        <ellipse cx="0" cy="13" rx="21" ry="24" transform="rotate(90)" />
+                        <circle cx="0" cy="0" r="11" />
+                      </g>
+                      <g class="vine-rose vine-rose--small rose-i" transform="translate(302 704)">
+                        <ellipse cx="0" cy="-13" rx="19" ry="28" />
+                        <ellipse cx="16" cy="-2" rx="18" ry="26" transform="rotate(55)" />
+                        <ellipse cx="-16" cy="-2" rx="18" ry="26" transform="rotate(-55)" />
+                        <ellipse cx="0" cy="13" rx="21" ry="24" transform="rotate(90)" />
+                        <circle cx="0" cy="0" r="11" />
+                      </g>
+                      <g class="vine-rose vine-rose--small rose-j" transform="translate(706 690)">
+                        <ellipse cx="0" cy="-13" rx="19" ry="28" />
+                        <ellipse cx="16" cy="-2" rx="18" ry="26" transform="rotate(55)" />
+                        <ellipse cx="-16" cy="-2" rx="18" ry="26" transform="rotate(-55)" />
+                        <ellipse cx="0" cy="13" rx="21" ry="24" transform="rotate(90)" />
+                        <circle cx="0" cy="0" r="11" />
+                      </g>
+                      <g class="vine-rose vine-rose--small rose-k" transform="translate(326 66)">
+                        <ellipse cx="0" cy="-13" rx="19" ry="28" />
+                        <ellipse cx="16" cy="-2" rx="18" ry="26" transform="rotate(55)" />
+                        <ellipse cx="-16" cy="-2" rx="18" ry="26" transform="rotate(-55)" />
+                        <ellipse cx="0" cy="13" rx="21" ry="24" transform="rotate(90)" />
+                        <circle cx="0" cy="0" r="11" />
+                      </g>
+                      <g class="vine-rose vine-rose--small rose-l" transform="translate(706 70)">
+                        <ellipse cx="0" cy="-13" rx="19" ry="28" />
+                        <ellipse cx="16" cy="-2" rx="18" ry="26" transform="rotate(55)" />
+                        <ellipse cx="-16" cy="-2" rx="18" ry="26" transform="rotate(-55)" />
+                        <ellipse cx="0" cy="13" rx="21" ry="24" transform="rotate(90)" />
+                        <circle cx="0" cy="0" r="11" />
+                      </g>
+                    </svg>
+                  </div>
+                  <h2 class="news-feature__title main-title tween-animate-title item">注目情報</h2>
+                  <div class="news-feature__image shine item">
+                    <div class="news-feature__image-vines" aria-hidden="true">
+                      <svg viewBox="0 0 700 980" preserveAspectRatio="none" focusable="false">
+                        <path class="image-vine-stem" d="M52 92 C8 210 54 330 38 450 C20 592 70 742 178 850 C300 972 506 948 616 810 C716 684 638 548 666 388 C690 250 620 110 500 58 C348 -8 122 16 52 92Z" />
+                        <path class="image-vine-stem image-vine-stem--sub" d="M18 620 C126 590 160 500 236 444 C328 376 418 402 492 326 C564 252 602 176 682 126" />
+                      </svg>
+                    </div>
+                    <div class="news-feature__poster">
+                      <a href="yoshikawa.html" aria-label="吉川愛トークショーの詳細を見る"><img src="images/common/yoshikawa_new.png" alt="吉川愛さん トークショー 開催決定ポスター"></a>
+                    </div>
+                    <div class="news-feature__image-roses" aria-hidden="true">
+                      <svg viewBox="0 0 700 980" preserveAspectRatio="none" focusable="false">
+                        <g class="image-rose image-rose--big image-rose--top" transform="translate(350 20)">
+                          <ellipse cx="0" cy="-15" rx="23" ry="34" />
+                          <ellipse cx="20" cy="-1" rx="22" ry="31" transform="rotate(55)" />
+                          <ellipse cx="-20" cy="-1" rx="22" ry="31" transform="rotate(-55)" />
+                          <ellipse cx="0" cy="16" rx="25" ry="30" transform="rotate(90)" />
+                          <circle cx="0" cy="0" r="14" />
+                        </g>
+                        <g class="image-rose image-rose--big image-rose--tl" transform="translate(48 164)">
+                          <ellipse cx="0" cy="-15" rx="23" ry="34" />
+                          <ellipse cx="20" cy="-1" rx="22" ry="31" transform="rotate(55)" />
+                          <ellipse cx="-20" cy="-1" rx="22" ry="31" transform="rotate(-55)" />
+                          <ellipse cx="0" cy="16" rx="25" ry="30" transform="rotate(90)" />
+                          <circle cx="0" cy="0" r="14" />
+                        </g>
+                        <g class="image-rose image-rose--big image-rose--tr" transform="translate(654 176)">
+                          <ellipse cx="0" cy="-15" rx="23" ry="34" />
+                          <ellipse cx="20" cy="-1" rx="22" ry="31" transform="rotate(55)" />
+                          <ellipse cx="-20" cy="-1" rx="22" ry="31" transform="rotate(-55)" />
+                          <ellipse cx="0" cy="16" rx="25" ry="30" transform="rotate(90)" />
+                          <circle cx="0" cy="0" r="14" />
+                        </g>
+                        <g class="image-rose image-rose--left" transform="translate(28 420)">
+                          <ellipse cx="0" cy="-13" rx="20" ry="29" />
+                          <ellipse cx="17" cy="-1" rx="19" ry="27" transform="rotate(55)" />
+                          <ellipse cx="-17" cy="-1" rx="19" ry="27" transform="rotate(-55)" />
+                          <ellipse cx="0" cy="14" rx="22" ry="25" transform="rotate(90)" />
+                          <circle cx="0" cy="0" r="12" />
+                        </g>
+                        <g class="image-rose image-rose--right" transform="translate(672 464)">
+                          <ellipse cx="0" cy="-13" rx="20" ry="29" />
+                          <ellipse cx="17" cy="-1" rx="19" ry="27" transform="rotate(55)" />
+                          <ellipse cx="-17" cy="-1" rx="19" ry="27" transform="rotate(-55)" />
+                          <ellipse cx="0" cy="14" rx="22" ry="25" transform="rotate(90)" />
+                          <circle cx="0" cy="0" r="12" />
+                        </g>
+                        <g class="image-rose image-rose--bottom-left" transform="translate(102 852)">
+                          <ellipse cx="0" cy="-13" rx="20" ry="29" />
+                          <ellipse cx="17" cy="-1" rx="19" ry="27" transform="rotate(55)" />
+                          <ellipse cx="-17" cy="-1" rx="19" ry="27" transform="rotate(-55)" />
+                          <ellipse cx="0" cy="14" rx="22" ry="25" transform="rotate(90)" />
+                          <circle cx="0" cy="0" r="12" />
+                        </g>
+                        <g class="image-rose image-rose--bottom-right" transform="translate(642 880)">
+                          <ellipse cx="0" cy="-13" rx="20" ry="29" />
+                          <ellipse cx="17" cy="-1" rx="19" ry="27" transform="rotate(55)" />
+                          <ellipse cx="-17" cy="-1" rx="19" ry="27" transform="rotate(-55)" />
+                          <ellipse cx="0" cy="14" rx="22" ry="25" transform="rotate(90)" />
+                          <circle cx="0" cy="0" r="12" />
+                        </g>
+                        <g class="image-rose image-rose--big image-rose--bottom" transform="translate(350 958)">
+                          <ellipse cx="0" cy="-15" rx="23" ry="34" />
+                          <ellipse cx="20" cy="-1" rx="22" ry="31" transform="rotate(55)" />
+                          <ellipse cx="-20" cy="-1" rx="22" ry="31" transform="rotate(-55)" />
+                          <ellipse cx="0" cy="16" rx="25" ry="30" transform="rotate(90)" />
+                          <circle cx="0" cy="0" r="14" />
+                        </g>
+                      </svg>
+                    </div>
+                  </div>
+                  <h3 class="news-feature__text item">吉川愛さん トークショー 開催決定！</h3>
+                  <div class="news-feature__btns item">
+                    <a class="btn filled" href="yoshikawa.html">詳細はこちら</a>
+                    <a class="btn filled" href="https://livepocket.jp/e/yoshikawaai" target="_blank" rel="noopener">チケット購入</a>
+                  </div>
+                </div>
+              </section>
+
+              <div class="wind-decoration-area reverse-wind">
+                <div class="wind-wave purple"></div>
+                <div class="wind-wave pink"></div>
+                <div class="wind-wave cyan"></div>
+                <div class="wind-wave orange"></div>
+              </div>
+
+              <!-- 注目企画（ハイライト） -->
+              <section class="highlight">
+                <div class="highlight__header">
+                  <h2 class="main-title tween-animate-title">注目企画</h2>
+                </div>
+                <div class="highlight__inner highlight-reveal">
+                  <div class="highlight__container">
+                    <div class="highlight__item">
+                      <div class="highlight__img">
+                        <img src="images/common/yoshikawa_new.png" alt="吉川愛 TALK SHOW" />
+                      </div>
+                      <p class="highlight__title">吉川愛 TALK SHOW</p>
+                      <a class="btn filled highlight__detail" href="yoshikawa.html">詳細はこちら</a>
+                    </div>
+                    <div class="highlight__item">
+                      <div class="highlight__img">
+                        <img src="images/common/shigematsu.JPG" alt="重松清 アンコール特別授業" />
+                      </div>
+                      <p class="highlight__title">重松清 アンコール特別授業</p>
+                      <a class="btn filled highlight__detail" href="https://livepocket.jp/e/2dd8o" target="_blank" rel="noopener noreferrer">詳細はこちら</a>
+                    </div>
+                    <div class="highlight__item">
+                      <div class="highlight__img">
+                        <img src="images/common/zyumonzi.jpg" alt="十文字幻斎 閃光の催眠術師" />
+                      </div>
+                      <p class="highlight__title">十文字幻斎 閃光の催眠術師</p>
+                      <a class="btn filled highlight__detail" href="https://phantomcross.com/" target="_blank" rel="noopener noreferrer">詳細はこちら</a>
+                    </div>
+                    <div class="highlight__item">
+                      <div class="highlight__img">
+                        <img src="images/kikaku/zyukensei.jpg" alt="受験生向け企画のチラシ" width="1241" height="1755" loading="lazy" decoding="async" />
+                      </div>
+                      <p class="highlight__title">受験生向け企画</p>
+                      <a class="btn filled highlight__detail" href="zyukensei.html">詳細はこちら</a>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <div class="wind-decoration-area">
+                <div class="wind-wave purple"></div>
+                <div class="wind-wave pink"></div>
+                <div class="wind-wave cyan"></div>
+                <div class="wind-wave orange"></div>
+              </div>
+
+<!-- <div class="wind-decoration-area reverse-wind">
+                <div class="wind-wave purple"></div>
+                <div class="wind-wave pink"></div>
+                <div class="wind-wave cyan"></div>
+                <div class="wind-wave orange"></div>
+              </div> -->
+              
+              <!-- 企画カテゴリ一覧 -->
+              <section class="programs" aria-labelledby="home-programs-title">
+                <h2 id="home-programs-title" class="main-title">企画一覧</h2>
+                <ul class="program-grid home-program-grid">
+<li>
+                      <a class="event-banner event-banner--stage" href="stage.html">
+                        <div class="event-banner__visual event-banner__visual--illustration">
+                          <img src="images/kikaku/card-stage.svg" alt="4色の花火と照明、スピーカーが彩るステージのイラスト" width="640" height="480" loading="lazy" decoding="async" />
+                        </div>
+                        <div class="event-banner__body">
+                          <h3 class="event-banner__title">ステージ企画</h3>
+                          <p class="event-banner__subtitle">STAGE</p>
+                          <span class="event-banner__action">詳細を見る<span class="event-banner__arrow" aria-hidden="true">↗</span></span>
+                        </div>
+                      </a>
+                    </li>
+<li>
+                      <a class="event-banner event-banner--classroom" href="kyoshitsu.html">
+                        <div class="event-banner__visual event-banner__visual--illustration">
+                          <img src="images/kikaku/card-classroom.svg" alt="教室内企画ページの校舎と4色の案内ラインのイラスト" width="640" height="480" loading="lazy" decoding="async" />
+                        </div>
+                        <div class="event-banner__body">
+                          <h3 class="event-banner__title">教室内企画</h3>
+                          <p class="event-banner__subtitle">CLASSROOM</p>
+                          <span class="event-banner__action">詳細を見る<span class="event-banner__arrow" aria-hidden="true">↗</span></span>
+                        </div>
+                      </a>
+                    </li>
+<li>
+                      <a class="event-banner event-banner--food" href="yatai.html">
+                        <div class="event-banner__visual event-banner__visual--illustration">
+                          <img src="images/kikaku/card-food.svg" alt="4色の提灯と縞屋根の屋台が並ぶイラスト" width="640" height="480" loading="lazy" decoding="async" />
+                        </div>
+                        <div class="event-banner__body">
+                          <h3 class="event-banner__title">屋台企画</h3>
+                          <p class="event-banner__subtitle">FOOD</p>
+                          <span class="event-banner__action">詳細を見る<span class="event-banner__arrow" aria-hidden="true">↗</span></span>
+                        </div>
+                      </a>
+                    </li>
+                </ul>
+                <div class="programs__btn home-programs-button">
+                  <a class="btn filled" href="kikaku.html">企画一覧を見る</a>
+                </div>
+              </section>
+              <!-- 公式パンフレット -->
+              <section class="news-feature brochure-feature">
+                <div class="news-feature__inner appear up">
+                  <h2 class="news-feature__title main-title tween-animate-title item">公式パンフレット</h2>
+                  <div class="news-feature__image item">
+                    <div class="news-feature__poster">
+                      <a class="brochure-feature__link" href="images/index/tokosai_%E3%83%91%E3%83%B3%E3%83%95%EF%BC%BF202610250901.pdf" aria-label="所沢キャンパス祭2026のパンフレットをPDFで開く">
+                        <picture>
+                          <source media="(min-width: 600px)" srcset="images/index/ryomen.jpg">
+                          <img src="images/index/katamen.png" alt="所沢キャンパス祭2026 公式パンフレット" width="1128" height="1614">
+                        </picture>
+                      </a>
+                    </div>
+                  </div>
+                  <p class="item">画像をタップしてパンフレット（PDF）をご覧ください。</p>
+                </div>
+              </section>
+              <section class="visitor-survey" aria-label="アンケート＆所祭コンテスト">
+                <img src="images/index/ankete.png" alt="ご来場ありがとうございます。アンケート＆所祭コンテストへのご協力をお願いいたします。下のボタンからご回答ください。" width="1052" height="1504" loading="lazy" decoding="async">
+                <a class="btn filled" href="https://docs.google.com/forms/d/e/1FAIpQLSeZpx_tEGNPzjNNuE_1vvzRGmqujYhsbEjyKBPJ98V2zP3oDg/viewform?fbzx=8644816712751676784" target="_blank" rel="noopener noreferrer">アンケートに回答する</a>
+              </section>
+            </main>
+            
+            <!-- 右サイドバー（コピーライト） -->
+            <aside class="side right">
+              <div class="side__inner">
+                <span class="tween-animate-title">&copy; 所沢キャンパス祭実行委員会</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+        
+        <!-- ============================================ -->
+        <!-- フッター -->
+        <!-- ============================================ -->
+        <div class="footer appear up">
+          <!-- ロゴ -->
+          <div class="logo item">
+            <!-- <img class="logo__img" src="logo.webp" /> -->
+            <span class="logo__stay">所沢キャンパス祭</span>
+            <span class="logo__world">2026</span>
+          </div>
+          <!-- 画面下部のリンク一覧 -->
+          <nav class="footer__nav">
+            <ul class="footer__ul">
+              <li class="footer__li item"><a href="https://wasedasai.net/">早稲田祭</a></li>
+              <li class="footer__li item"><a href="https://www.rikoten.com/">理工展</a></li>
+            </ul>
+            <div class="footer__copyright item">&copy; 所沢キャンパス祭実行委員会</div>
+          </nav>
+
+          <!-- スマホ/タブレットでも表示するSNSリンク（フッター最下部） -->
+          <div class="footer__bottom">
+            <div class="footer__social">
+              <a href="https://x.com/tokosai_waseda" class="footer__social-link icon twitter">X</a>
+              <a href="https://www.instagram.com/waseda.tokosai/" class="footer__social-link icon fb">Instagram</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- ============================================ -->
+      <!-- モバイルメニュー -->
+      <!-- ============================================ -->
+      <!-- モバイル表示時に表示されるサイドメニュー -->
+      <nav class="mobile-menu">
+        <!-- メニュー項目 -->
+        <!-- メニュー項目は src/partials/navigation.html にあります。下のincludeの指示は、組み立て時にその内容を入れる印です。 -->
+    {% include "partials/navigation.html" %}
+      </nav>
+    </div>
+    
+  </body>
+</html>

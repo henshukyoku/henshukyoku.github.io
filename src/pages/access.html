@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <!--
+    【「アクセス」を直すときに読む説明】
+    ・文章、画像、リンク先を直すファイル: src/pages/access.html
+      変更したい文章を検索して書き換えます。例: <h1>アクセス</h1> なら文字の部分が見出しです。
+      <img>のsrcは画像の場所、altは画像の説明、<a>のhrefはクリックしたときの移動先です。
+    ・色、文字の大きさ、余白を直すファイル: src/styles/pages/access.css
+    ・時刻表を開く動きと残り時間の計算: src/scripts/pages/access.js
+    ・地図を大きく開く動き: src/scripts/pages/access-map.js
+    ・背景の木や葉の描画: src/scripts/pages/access-forest.js
+    ・全ページのメニュー項目を直すファイル: src/partials/navigation.html
+
+    【編集して画面を確認する手順】
+    1. VS Codeでサイトのフォルダ全体を開きます。初回の準備はREADME.mdにあります。
+    2. 「ターミナル」→「新しいターミナル」で npm run dev と入力してEnterを押します。
+    3. 表示された http://127.0.0.1:4173/access.html をブラウザで開きます。
+    4. この編集元を保存し、ターミナルに「反映しました」と出たらブラウザを再読み込みします。
+    終了するときはターミナルでCtrl+Cを押します。公開前の確認は npm run verify です。
+    dist/は公開用の完成品を入れる場所で、組み立てるたびに作り直されます。直接編集しません。
+    src/pages/内のファイルをダブルクリックしても、共通部品を組み合わせる前なので正しく確認できません。
+    -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>早稲田大学 所沢キャンパス祭</title>
+    <link rel="icon" type="image/png" href="images/common/tomei.png" />
+    <link rel="apple-touch-icon" href="images/common/tomei.png" />
+
+    <script src="scripts/vendors/pace.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Klee+One&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="styles/common.css" />
+    <link rel="stylesheet" href="styles/pages/access.css" />
+
+    <!-- 文字や画像を動かすための道具の読み込みは src/partials/animation-scripts.html にあります。下のincludeの指示は、組み立て時にその内容を入れる印です。 -->
+    {% include "partials/animation-scripts.html" %}
+    <script src="scripts/pages/access.js" defer></script>
+    <script src="scripts/pages/access-map.js" defer></script>
+    <script src="scripts/pages/access-forest.js" defer></script>
+  </head>
+  <body>
+    <div id="global-container">
+      <div id="container">
+        <div class="mobile-menu__cover"></div>
+        <div class="nav-trigger"></div>
+
+        <!-- 画面上部の名前やメニューボタンは src/partials/header.html にあります。下のincludeの指示は、組み立て時にその内容を入れる印です。 -->
+    {% include "partials/header.html" %}
+
+        <div id="content">
+          <div id="main-content">
+            <main class="new-page-main">
+              <div class="access-forest" aria-hidden="true"></div>
+              <div class="content-inner">
+                <header class="access-intro">
+                  <h1 class="access-page-title">アクセス /<br class="access-title-break" /> キャンパスマップ</h1>
+                  <p>所沢キャンパスへのご来場案内</p>
+                </header>
+                <nav class="access-shortcuts" aria-label="アクセスページ内の案内">
+                  <a class="btn filled" href="#bus">バス時刻表 <span aria-hidden="true">↓</span></a>
+                  <a class="btn filled" href="#rail">電車路線図 <span aria-hidden="true">↓</span></a>
+                  <a class="btn filled" href="#campus">構内マップ <span aria-hidden="true">↓</span></a>
+                </nav>
+                <section class="access-block access-lead" aria-labelledby="map-heading">
+                  <h2 class="access-heading" id="map-heading">会場へのアクセス</h2>
+                  <p class="access-venue">早稲田大学 所沢キャンパス</p>
+                  <div class="access-map-embed">
+                    <iframe
+                      title="会場周辺の地図"
+                      loading="lazy"
+                      referrerpolicy="no-referrer-when-downgrade"
+                      src="https://www.google.com/maps?q=%E5%9F%BC%E7%8E%89%E7%9C%8C%E6%89%80%E6%B2%A2%E5%B8%82%E4%B8%89%E3%82%B1%E5%B3%B6%EF%BC%92%E4%B8%81%E7%9B%AE%EF%BC%95%EF%BC%97%EF%BC%99%E2%88%92%EF%BC%91%EF%BC%95&amp;output=embed"
+                    ></iframe>
+                  </div>
+                  <p class="access-address">〒359-1192 埼玉県所沢市三ケ島２丁目５７９−１５</p>
+                  <p class="access-map-link-row">
+                    <a
+                      class="btn filled"
+                      href="https://www.google.com/maps/search/?api=1&amp;query=%E5%9F%BC%E7%8E%89%E7%9C%8C%E6%89%80%E6%B2%A2%E5%B8%82%E4%B8%89%E3%82%B1%E5%B3%B6%EF%BC%92%E4%B8%81%E7%9B%AE%EF%BC%95%EF%BC%97%EF%BC%99%E2%88%92%EF%BC%91%EF%BC%95"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Googleマップで開く</a
+                    >
+                  </p>
+                </section>
+                <section class="access-block" aria-labelledby="transport-heading">
+                  <h2 class="access-heading" id="transport-heading">公共交通機関をご利用の方</h2>
+                  <p>西武池袋線小手指駅から無料送迎バスで20分</p>
+                  <p class="access-transport-note">お車でのご来場はご遠慮しております。</p>
+                  <h3 class="access-subheading" id="bus">無料送迎バス・時刻表</h3>
+                  <p>所沢キャンパス祭ご来場のお客様は無料でご利用いただけます。途中下車はできませんのでご注意ください。</p>
+                  <div class="access-timetable-card" data-bus-schedule data-operating-date="2026-10-25">
+                    <h4 class="access-bus-direction" id="outbound-heading">小手指駅北口 → 所沢キャンパス</h4>
+                    <div class="access-next-bus">
+                      <p class="access-status-label">次の出発</p>
+                      <p class="access-next-time" role="status" aria-live="polite">7時45分</p>
+                      <p class="access-bus-countdown" aria-live="off" hidden><span class="access-countdown-label">出発まで</span><span class="access-countdown-value"></span></p>
+                      <p class="access-fine-print">時刻表に基づく予定時刻です。遅延などの運行状況は反映されません。</p>
+                    </div>
+                    <div class="access-timetable-actions">
+                      <button type="button" class="btn filled" data-open-timetable="outbound-timetable" aria-haspopup="dialog">時刻表を見る</button>
+                    </div>
+                    <dialog class="access-timetable-dialog" id="outbound-timetable" aria-labelledby="outbound-dialog-title">
+                      <div class="access-dialog-header">
+                        <h4 id="outbound-dialog-title">小手指駅北口 → 所沢キャンパス</h4>
+                        <form method="dialog"><button class="access-dialog-close" aria-label="閉じる" autofocus><span aria-hidden="true">×</span></button></form>
+                      </div>
+                    <div class="access-timetable-body">
+                      <table class="access-timetable" aria-labelledby="outbound-dialog-title">
+                        <caption>出発時刻表</caption>
+                        <thead><tr><th scope="col">時</th><th scope="col">分</th></tr></thead>
+                        <tbody>
+                        <tr><th scope="row">7</th><td><div class="access-times"><span data-departure="07:45" aria-label="7時45分">45</span><span data-departure="07:55" aria-label="7時55分">55</span></div></td></tr>
+                        <tr><th scope="row">8</th><td><div class="access-times"><span data-departure="08:00" aria-label="8時0分">00</span><span data-departure="08:05" aria-label="8時5分">05</span><span data-departure="08:10" aria-label="8時10分">10</span><span data-departure="08:15" aria-label="8時15分">15</span><span data-departure="08:20" aria-label="8時20分">20</span><span data-departure="08:25" aria-label="8時25分">25</span><span data-departure="08:30" aria-label="8時30分">30</span><span data-departure="08:35" aria-label="8時35分">35</span><span data-departure="08:40" aria-label="8時40分">40</span><span data-departure="08:50" aria-label="8時50分">50</span></div></td></tr>
+                        <tr><th scope="row">9</th><td><div class="access-times"><span data-departure="09:00" aria-label="9時0分">00</span><span data-departure="09:05" aria-label="9時5分">05</span><span data-departure="09:10" aria-label="9時10分">10</span><span data-departure="09:15" aria-label="9時15分">15</span><span data-departure="09:20" aria-label="9時20分">20</span><span data-departure="09:25" aria-label="9時25分">25</span><span data-departure="09:30" aria-label="9時30分">30</span><span data-departure="09:35" aria-label="9時35分">35</span><span data-departure="09:40" aria-label="9時40分">40</span><span data-departure="09:45" aria-label="9時45分">45</span><span data-departure="09:50" aria-label="9時50分">50</span><span data-departure="09:55" aria-label="9時55分">55</span></div></td></tr>
+                        <tr><th scope="row">10</th><td><div class="access-times"><span data-departure="10:00" aria-label="10時0分">00</span><span data-departure="10:05" aria-label="10時5分">05</span><span data-departure="10:10" aria-label="10時10分">10</span><span data-departure="10:15" aria-label="10時15分">15</span><span data-departure="10:20" aria-label="10時20分">20</span><span data-departure="10:25" aria-label="10時25分">25</span><span data-departure="10:30" aria-label="10時30分">30</span><span data-departure="10:35" aria-label="10時35分">35</span><span data-departure="10:40" aria-label="10時40分">40</span><span data-departure="10:45" aria-label="10時45分">45</span><span data-departure="10:50" aria-label="10時50分">50</span><span data-departure="10:55" aria-label="10時55分">55</span></div></td></tr>
+                        <tr><th scope="row">11</th><td><div class="access-times"><span data-departure="11:00" aria-label="11時0分">00</span><span data-departure="11:10" aria-label="11時10分">10</span><span data-departure="11:20" aria-label="11時20分">20</span><span data-departure="11:25" aria-label="11時25分">25</span><span data-departure="11:30" aria-label="11時30分">30</span><span data-departure="11:35" aria-label="11時35分">35</span><span data-departure="11:40" aria-label="11時40分">40</span><span data-departure="11:45" aria-label="11時45分">45</span><span data-departure="11:50" aria-label="11時50分">50</span></div></td></tr>
+                        <tr><th scope="row">12</th><td><div class="access-times"><span data-departure="12:00" aria-label="12時0分">00</span><span data-departure="12:05" aria-label="12時5分">05</span><span data-departure="12:10" aria-label="12時10分">10</span><span data-departure="12:15" aria-label="12時15分">15</span><span data-departure="12:20" aria-label="12時20分">20</span><span data-departure="12:25" aria-label="12時25分">25</span><span data-departure="12:30" aria-label="12時30分">30</span><span data-departure="12:35" aria-label="12時35分">35</span><span data-departure="12:45" aria-label="12時45分">45</span><span data-departure="12:55" aria-label="12時55分">55</span></div></td></tr>
+                        <tr><th scope="row">13</th><td><div class="access-times"><span data-departure="13:00" aria-label="13時0分">00</span><span data-departure="13:05" aria-label="13時5分">05</span><span data-departure="13:10" aria-label="13時10分">10</span><span data-departure="13:15" aria-label="13時15分">15</span><span data-departure="13:20" aria-label="13時20分">20</span><span data-departure="13:25" aria-label="13時25分">25</span><span data-departure="13:30" aria-label="13時30分">30</span><span data-departure="13:35" aria-label="13時35分">35</span><span data-departure="13:45" aria-label="13時45分">45</span><span data-departure="13:50" aria-label="13時50分">50</span></div></td></tr>
+                        <tr><th scope="row">14</th><td><div class="access-times"><span data-departure="14:00" aria-label="14時0分">00</span><span data-departure="14:15" aria-label="14時15分">15</span><span data-departure="14:25" aria-label="14時25分">25</span><span data-departure="14:35" aria-label="14時35分">35</span><span data-departure="14:50" aria-label="14時50分">50</span></div></td></tr>
+                        <tr><th scope="row">15</th><td><div class="access-times"><span data-departure="15:00" aria-label="15時0分">00</span><span data-departure="15:20" aria-label="15時20分">20</span><span data-departure="15:40" aria-label="15時40分">40</span></div></td></tr>
+                        <tr><th scope="row">16</th><td><div class="access-times"><span data-departure="16:00" aria-label="16時0分">00</span><span data-departure="16:30" aria-label="16時30分">30</span></div></td></tr>
+                        <tr><th scope="row">17</th><td><div class="access-times"><span data-departure="17:00" aria-label="17時0分">00</span></div></td></tr>
+                        <tr><th scope="row">18</th><td><div class="access-times"><span data-departure="18:00" aria-label="18時0分">00</span></div></td></tr>
+                        <tr><th scope="row">19</th><td><div class="access-times"><span data-departure="19:00" aria-label="19時0分">00</span></div></td></tr>
+                        </tbody>
+                      </table>
+
+                    </div>
+                    </dialog>
+                  </div>
+                  <div class="access-timetable-card" data-bus-schedule data-operating-date="2026-10-25">
+                    <h4 class="access-bus-direction" id="return-heading">所沢キャンパス → 小手指駅</h4>
+                    <div class="access-next-bus">
+                      <p class="access-status-label">次の出発</p>
+                      <p class="access-next-time" role="status" aria-live="polite">8時35分</p>
+                      <p class="access-bus-countdown" aria-live="off" hidden><span class="access-countdown-label">出発まで</span><span class="access-countdown-value"></span></p>
+                      <p class="access-fine-print">時刻表に基づく予定時刻です。遅延などの運行状況は反映されません。</p>
+                    </div>
+                    <div class="access-timetable-actions">
+                      <button type="button" class="btn filled" data-open-timetable="return-timetable" aria-haspopup="dialog">時刻表を見る</button>
+                    </div>
+                    <dialog class="access-timetable-dialog" id="return-timetable" aria-labelledby="return-dialog-title">
+                      <div class="access-dialog-header">
+                        <h4 id="return-dialog-title">所沢キャンパス → 小手指駅</h4>
+                        <form method="dialog"><button class="access-dialog-close" aria-label="閉じる" autofocus><span aria-hidden="true">×</span></button></form>
+                      </div>
+                    <div class="access-timetable-body">
+                      <table class="access-timetable" aria-labelledby="return-dialog-title">
+                        <caption>出発時刻表</caption>
+                        <thead><tr><th scope="col">時</th><th scope="col">分</th></tr></thead>
+                        <tbody>
+                        <tr><th scope="row">8</th><td><div class="access-times"><span data-departure="08:35" aria-label="8時35分">35</span></div></td></tr>
+                        <tr><th scope="row">9</th><td><div class="access-times"><span data-departure="09:25" aria-label="9時25分">25</span></div></td></tr>
+                        <tr><th scope="row">10</th><td><div class="access-times"><span data-departure="10:40" aria-label="10時40分">40</span></div></td></tr>
+                        <tr><th scope="row">11</th><td><div class="access-times"><span data-departure="11:05" aria-label="11時5分">05</span><span data-departure="11:30" aria-label="11時30分">30</span><span data-departure="11:45" aria-label="11時45分">45</span></div></td></tr>
+                        <tr><th scope="row">12</th><td><div class="access-times"><span data-departure="12:00" aria-label="12時0分">00</span><span data-departure="12:15" aria-label="12時15分">15</span><span data-departure="12:30" aria-label="12時30分">30</span><span data-departure="12:40" aria-label="12時40分">40</span><span data-departure="12:50" aria-label="12時50分">50</span></div></td></tr>
+                        <tr><th scope="row">13</th><td><div class="access-times"><span data-departure="13:00" aria-label="13時0分">00</span><span data-departure="13:10" aria-label="13時10分">10</span><span data-departure="13:15" aria-label="13時15分">15</span><span data-departure="13:24" aria-label="13時24分">24</span><span data-departure="13:30" aria-label="13時30分">30</span><span data-departure="13:36" aria-label="13時36分">36</span><span data-departure="13:45" aria-label="13時45分">45</span><span data-departure="13:54" aria-label="13時54分">54</span></div></td></tr>
+                        <tr><th scope="row">14</th><td><div class="access-times"><span data-departure="14:00" aria-label="14時0分">00</span><span data-departure="14:10" aria-label="14時10分">10</span><span data-departure="14:18" aria-label="14時18分">18</span><span data-departure="14:24" aria-label="14時24分">24</span><span data-departure="14:30" aria-label="14時30分">30</span><span data-departure="14:36" aria-label="14時36分">36</span><span data-departure="14:45" aria-label="14時45分">45</span><span data-departure="14:54" aria-label="14時54分">54</span></div></td></tr>
+                        <tr><th scope="row">15</th><td><div class="access-times"><span data-departure="15:00" aria-label="15時0分">00</span><span data-departure="15:06" aria-label="15時6分">06</span><span data-departure="15:12" aria-label="15時12分">12</span><span data-departure="15:18" aria-label="15時18分">18</span><span data-departure="15:24" aria-label="15時24分">24</span><span data-departure="15:30" aria-label="15時30分">30</span><span data-departure="15:36" aria-label="15時36分">36</span><span data-departure="15:42" aria-label="15時42分">42</span><span data-departure="15:48" aria-label="15時48分">48</span><span data-departure="15:54" aria-label="15時54分">54</span></div></td></tr>
+                        <tr><th scope="row">16</th><td><div class="access-times"><span data-departure="16:00" aria-label="16時0分">00</span><span data-departure="16:05" aria-label="16時5分">05</span><span data-departure="16:10" aria-label="16時10分">10</span><span data-departure="16:15" aria-label="16時15分">15</span><span data-departure="16:20" aria-label="16時20分">20</span><span data-departure="16:25" aria-label="16時25分">25</span><span data-departure="16:30" aria-label="16時30分">30</span><span data-departure="16:35" aria-label="16時35分">35</span><span data-departure="16:40" aria-label="16時40分">40</span><span data-departure="16:45" aria-label="16時45分">45</span><span data-departure="16:50" aria-label="16時50分">50</span><span data-departure="16:55" aria-label="16時55分">55</span></div></td></tr>
+                        <tr><th scope="row">17</th><td><div class="access-times"><span data-departure="17:00" aria-label="17時0分">00</span><span data-departure="17:06" aria-label="17時6分">06</span><span data-departure="17:12" aria-label="17時12分">12</span><span data-departure="17:18" aria-label="17時18分">18</span><span data-departure="17:24" aria-label="17時24分">24</span><span data-departure="17:30" aria-label="17時30分">30</span><span data-departure="17:36" aria-label="17時36分">36</span><span data-departure="17:42" aria-label="17時42分">42</span><span data-departure="17:48" aria-label="17時48分">48</span><span data-departure="17:54" aria-label="17時54分">54</span></div></td></tr>
+                        <tr><th scope="row">18</th><td><div class="access-times"><span data-departure="18:00" aria-label="18時0分">00</span><span data-departure="18:10" aria-label="18時10分">10</span><span data-departure="18:20" aria-label="18時20分">20</span><span data-departure="18:30" aria-label="18時30分">30</span><span data-departure="18:40" aria-label="18時40分">40</span><span data-departure="18:50" aria-label="18時50分">50</span></div></td></tr>
+                        <tr><th scope="row">19</th><td><div class="access-times"><span data-departure="19:00" aria-label="19時0分">00</span><span data-departure="19:15" aria-label="19時15分">15</span><span data-departure="19:30" aria-label="19時30分">30</span><span data-departure="19:45" aria-label="19時45分">45</span></div></td></tr>
+                        <tr><th scope="row">20</th><td><div class="access-times"><span data-departure="20:00" aria-label="20時0分">00</span><span data-departure="20:20" aria-label="20時20分">20</span><span data-departure="20:40" aria-label="20時40分">40</span></div></td></tr>
+                        <tr><th scope="row">21</th><td><div class="access-times"><span data-departure="21:00" aria-label="21時0分">00</span><span data-departure="21:10" aria-label="21時10分">10</span><span data-departure="21:20" aria-label="21時20分">20</span><span data-departure="21:30" aria-label="21時30分">30</span><span data-departure="21:40" aria-label="21時40分">40</span><span data-departure="21:45" aria-label="21時45分">45</span><span data-departure="21:50" aria-label="21時50分">50</span><span data-departure="21:55" aria-label="21時55分">55</span></div></td></tr>
+                        <tr><th scope="row">22</th><td><div class="access-times"><span data-departure="22:00" aria-label="22時0分">00</span></div></td></tr>
+                        </tbody>
+                      </table>
+
+                    </div>
+                    </dialog>
+                  </div>
+                </section>
+                <section class="access-block" id="rail" aria-labelledby="rail-heading">
+                  <h2 class="access-heading" id="rail-heading">電車路線図</h2>
+                  <figure class="access-rail-map">
+                    <figcaption>主要駅から小手指駅・所沢キャンパスへ</figcaption>
+                    <svg class="rail-diagram rail-diagram--mobile" viewBox="0 0 390 545" role="img" aria-labelledby="rail-mobile-title rail-mobile-desc">
+                      <title id="rail-mobile-title">所沢キャンパスへの路線案内</title>
+                      <desc id="rail-mobile-desc">高田馬場駅から西武新宿線で所沢駅へ。池袋駅からは西武池袋線で所沢駅を経由して小手指駅へ。所沢駅から小手指駅へは西武池袋線を利用します。飯能駅からも西武池袋線で小手指駅へ。小手指駅北口から無料送迎バスで約20分、所沢キャンパスに到着します。</desc>
+                      <path class="rail-line rail-line--shinjuku" d="M95 75 V169 Q95 190 117 190 H145"/><path class="rail-line rail-line--ikebukuro" d="M285 75 V169 Q285 190 263 190 H235"/><path class="rail-line rail-line--ikebukuro" d="M190 215 V238 Q190 250 169 250 H135 Q115 250 115 272 V305"/><path class="rail-line rail-line--ikebukuro" d="M245 330 H180"/><path class="rail-line rail-line--bus" d="M115 355 V470"/><text class="rail-line-label rail-line-label--shinjuku" x="95" y="124" text-anchor="middle">西武新宿線</text><text class="rail-line-label " x="285" y="124" text-anchor="middle">西武池袋線</text><text class="rail-line-label " x="260" y="275" text-anchor="middle">西武池袋線</text><text class="rail-line-label " x="229" y="413" text-anchor="middle">無料送迎バス</text><text class="rail-line-label " x="229" y="438" text-anchor="middle">約20分</text><g class="rail-station "><rect x="20" y="25" width="150" height="50" rx="12"/><text x="95" y="56" text-anchor="middle">高田馬場駅</text></g><g class="rail-station "><rect x="220" y="25" width="130" height="50" rx="12"/><text x="285" y="56" text-anchor="middle">池袋駅</text></g><g class="rail-station "><rect x="120" y="165" width="140" height="50" rx="12"/><text x="190" y="196" text-anchor="middle">所沢駅</text></g><g class="rail-station rail-station--focus"><rect x="40" y="305" width="150" height="50" rx="12"/><text x="115" y="336" text-anchor="middle">小手指駅</text></g><g class="rail-station "><rect x="240" y="305" width="110" height="50" rx="12"/><text x="295" y="336" text-anchor="middle">飯能駅</text></g><g class="rail-station rail-station--campus"><rect x="40" y="470" width="300" height="50" rx="12"/><text x="190" y="501" text-anchor="middle">所沢キャンパス</text></g><text class="rail-exit-label" x="115" y="378" text-anchor="middle">北口から乗車</text>
+                    </svg>
+                    <svg class="rail-diagram rail-diagram--desktop" viewBox="0 0 960 425" role="img" aria-labelledby="rail-desktop-title rail-desktop-desc">
+                      <title id="rail-desktop-title">所沢キャンパスへの路線案内</title>
+                      <desc id="rail-desktop-desc">高田馬場駅から西武新宿線で所沢駅へ。池袋駅からは西武池袋線で所沢駅を経由して小手指駅へ。所沢駅から小手指駅へは西武池袋線を利用します。飯能駅からも西武池袋線で小手指駅へ。小手指駅北口から無料送迎バスで約20分、所沢キャンパスに到着します。</desc>
+                      <path class="rail-line rail-line--shinjuku" d="M210 85 H265 Q285 85 285 107 V165 Q285 185 307 185 H330"/><path class="rail-line rail-line--ikebukuro" d="M210 285 H265 Q285 285 285 263 V205 Q285 185 307 185 H330"/><path class="rail-line rail-line--ikebukuro" d="M470 185 H620"/><path class="rail-line rail-line--ikebukuro" d="M830 110 V165 Q830 185 808 185 H770"/><path class="rail-line rail-line--bus" d="M695 210 V345"/><text class="rail-line-label rail-line-label--shinjuku" x="365" y="104" text-anchor="middle">西武新宿線</text><text class="rail-line-label " x="365" y="281" text-anchor="middle">西武池袋線</text><text class="rail-line-label " x="545" y="162" text-anchor="middle">西武池袋線</text><text class="rail-line-label " x="825" y="235" text-anchor="middle">西武池袋線</text><text class="rail-line-label " x="575" y="276" text-anchor="middle">無料送迎バス</text><text class="rail-line-label " x="575" y="303" text-anchor="middle">約20分</text><g class="rail-station "><rect x="50" y="60" width="160" height="50" rx="12"/><text x="130" y="91" text-anchor="middle">高田馬場駅</text></g><g class="rail-station "><rect x="50" y="260" width="160" height="50" rx="12"/><text x="130" y="291" text-anchor="middle">池袋駅</text></g><g class="rail-station "><rect x="330" y="160" width="140" height="50" rx="12"/><text x="400" y="191" text-anchor="middle">所沢駅</text></g><g class="rail-station rail-station--focus"><rect x="620" y="160" width="150" height="50" rx="12"/><text x="695" y="191" text-anchor="middle">小手指駅</text></g><g class="rail-station "><rect x="765" y="60" width="130" height="50" rx="12"/><text x="830" y="91" text-anchor="middle">飯能駅</text></g><g class="rail-station rail-station--campus"><rect x="570" y="345" width="250" height="50" rx="12"/><text x="695" y="376" text-anchor="middle">所沢キャンパス</text></g><text class="rail-exit-label" x="695" y="235" text-anchor="middle">北口から乗車</text>
+                    </svg>
+                  </figure>
+                </section>
+                <section class="access-block" id="campus" aria-labelledby="campus-heading">
+                  <h2 class="access-heading" id="campus-heading">キャンパスマップ</h2>
+                  <figure class="access-campus-map">
+                    <div class="access-campus-map-preview">
+                      <img src="images/access/map.svg" alt="所沢キャンパス祭2026の企画配置図。屋外企画、100号館・101号館のフロアとバス停の位置を掲載しています。" width="78817" height="79375" loading="lazy" decoding="async" />
+                    </div>
+                    <figcaption>
+                      <button class="btn filled" type="button" data-open-campus-map aria-haspopup="dialog" aria-controls="access-map-viewer">マップを拡大 <span aria-hidden="true">＋</span></button>
+                    </figcaption>
+                  </figure>
+                </section>
+              </div>
+            </main>
+          </div>
+        </div>
+
+        <!-- 画面下部の関連サイト・SNSリンクは src/partials/footer-animated.html にあります。下のincludeの指示は、組み立て時にその内容を入れる印です。 -->
+    {% include "partials/footer-animated.html" %}
+      </div>
+
+      <nav class="mobile-menu">
+        <!-- メニュー項目は src/partials/navigation.html にあります。下のincludeの指示は、組み立て時にその内容を入れる印です。 -->
+    {% include "partials/navigation.html" %}
+      </nav>
+    </div>
+    <dialog class="access-map-viewer" id="access-map-viewer" aria-labelledby="access-map-viewer-title">
+      <div class="access-map-viewer__toolbar">
+        <h2 id="access-map-viewer-title">キャンパスマップ</h2>
+        <button class="access-dialog-close" type="button" data-map-close aria-label="閉じる" autofocus><span aria-hidden="true">×</span></button>
+        <div class="access-map-viewer__controls">
+          <button class="btn filled" type="button" data-map-zoom="out" aria-label="マップを縮小">−</button>
+          <output class="access-map-viewer__scale" aria-live="polite">100%</output>
+          <button class="btn filled" type="button" data-map-zoom="in" aria-label="マップを拡大">＋</button>
+          <button class="btn filled" type="button" data-map-zoom="reset">全体表示</button>
+        </div>
+      </div>
+      <div class="access-map-viewer__viewport" tabindex="0" aria-label="拡大したキャンパスマップ。スクロールで表示位置を移動できます。">
+        <img class="access-map-viewer__image" alt="所沢キャンパス祭2026の企画配置図。屋外企画、100号館・101号館のフロアとバス停の位置。" />
+      </div>
+    </dialog>
+  </body>
+</html>

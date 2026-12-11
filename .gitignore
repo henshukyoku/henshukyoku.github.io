@@ -1,2 +1,29 @@
-# Local working copy of the unpublished sponsorship page.
+# このファイルは、Git（変更履歴を残してGitHubで共有する道具）への
+# 新しい登録から除外するファイル・フォルダの一覧です。
+# ここに書いても、パソコン上のファイルは削除されません。
+# すでにGitに登録済みのファイルは、この設定だけでは除外されません。
+# ページの文章・色・画像を直すときは、このファイルを変更する必要はありません。
+
+# 個人の確認用の協賛ページ。共有するページはsrc/pages/kyosan.htmlで編集します。
 /kyosan-preview.html
+
+# npm ciでダウンロードされる作業用の道具。他の人も同じ命令で用意できるので共有しません。
+node_modules/
+
+# Macが自動で作る、フォルダの表示位置などを記録したファイル。サイトには不要です。
+.DS_Store
+
+# 完成品と途中の作業ファイル。編集元から作り直せるのでGitには保存しません。
+/dist/
+/.cache/
+/test-results/
+/playwright-report/
+/coverage/
+
+# パスワード等の設定や、公開サービスの個人設定は共有しません。
+.env
+.env.*
+!.env.example
+.vercel/
+/drafts/
+/assets/originals/

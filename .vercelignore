@@ -1,0 +1,11 @@
+# 制作原本や個人用ファイルは、ビルド環境にも送らない。
+assets/
+drafts/
+kyosan-preview.html
+node_modules/
+dist/
+.cache/
+.env
+.env.*
+test-results/
+playwright-report/
